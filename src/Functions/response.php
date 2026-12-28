@@ -55,6 +55,7 @@ namespace Phunkie\Http4p\Functions\response {
     use function Phunkie\Http4p\Functions\StatusNoContent;
     use function Phunkie\Http4p\Functions\StatusNotFound;
     use function Phunkie\Http4p\Functions\StatusOk;
+    use function Phunkie\Http4p\Functions\StatusSeeOther;
     use function Phunkie\Http4p\Functions\StatusUnauthorized;
     use function Phunkie\Http4p\Functions\StatusUnprocessableEntity;
 
@@ -105,6 +106,17 @@ namespace Phunkie\Http4p\Functions\response {
     function NoContent(): IO
     {
         return createResponse(StatusNoContent(), null);
+    }
+
+    /**
+     * Create a 303 See Other response, which sends the browser to $location with a GET.
+     *
+     * @return IO<ResponseClass>
+     */
+    function SeeOther(string $location): IO
+    {
+        return createResponse(StatusSeeOther(), null)
+            ->map(fn (ResponseClass $response) => $response->withHeader('location', $location));
     }
 
     /**

@@ -86,4 +86,19 @@ namespace Phunkie\Http4p\Functions\decoding {
             }
         };
     }
+
+    /**
+     * A decoder for a submitted HTML form, application/x-www-form-urlencoded. Every value is a
+     * string, or an array for fields named with brackets.
+     *
+     * @return callable(string): array<array-key, mixed>
+     */
+    function form(): callable
+    {
+        return function (string $body): array {
+            parse_str($body, $fields);
+
+            return $fields;
+        };
+    }
 }

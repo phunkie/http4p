@@ -33,6 +33,16 @@ final readonly class Author
 Ok(new Author(1, 'Ada', new Email('ada@example.com')));   // {"id":1,"name":"Ada","email":"ada@example.com"}
 ```
 
+## HTML
+
+`HtmlEncoder` sends a string, or a `Stringable` such as a rendered template, as `text/html; charset=utf-8`. It does not escape anything:
+
+```php
+use Phunkie\Http4p\Encoder\HtmlEncoder;
+
+Ok($page->render(), new HtmlEncoder());
+```
+
 ## Custom Encoders
 
 Pass an `EntityEncoder` as the second argument of any response constructor, `Ok($body, new CsvEncoder())`:

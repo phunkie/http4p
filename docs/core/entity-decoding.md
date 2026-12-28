@@ -57,6 +57,23 @@ $csv = fn(string $body) => '' === $body ? throw new DecodeFailure('Body is empty
 POST('/import', fn(Request $req) => decode($req, $csv)->flatMap(fn(array $row) => Ok($row)));
 ```
 
+## HTML forms
+
+`form()` decodes the body a browser submits, `application/x-www-form-urlencoded`, into an array of strings. Fields named with brackets, `tags[]`, become arrays. `SeeOther` then redirects, so reloading the page does not submit the form again:
+
+```php
+use function Phunkie\Http4p\Functions\decoding\form;
+use function Phunkie\Http4p\Functions\response\SeeOther;
+
+POST('/books', fn(Request $req) =>
+    decode($req, form())
+        ->flatMap(fn(array $fields) => $books->add($fields['title'] ?? ''))
+        ->flatMap(fn(Book $book) => SeeOther("/books/{$book->id}"))
+);
+```
+
+Uploads, `multipart/form-data`, are not decoded.
+
 ## Responding with what was decoded
 
 The response constructors take the body as their first argument, so a handler can pass them as first-class callables instead of writing a closure:
